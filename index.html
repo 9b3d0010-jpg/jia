@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>食衣住行育樂・抽籤</title>
+<meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d6f0e6;--ink:#262866;--panel:#ffffff;--muted:#5a5d8f;--yellow:#ffc83d;--pink:#ff6b9a;--sky:#4fb3ff;--violet:#a66bff;--grey:#8d93c9;--on:#262866;--glass:#ffffffaa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a3f;--ink:#f1f2ff;--panel:#252a66;--muted:#aab0e8;--glass:#ffffff22}}
+:root[data-theme="dark"]{--bg:#171a3f;--ink:#f1f2ff;--panel:#252a66;--muted:#aab0e8;--glass:#ffffff22}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:500;line-height:1.6;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.15;margin:8px 0 4px;letter-spacing:.04em}
+.sub{margin:0 0 18px;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{min-height:44px;min-width:44px;padding:6px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--panel);font-weight:900;font-size:18px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tab.all{font-size:16px}
+.machine{display:flex;flex-direction:column;align-items:center;margin:8px 0 24px}
+.tube{position:relative;width:150px;height:230px}
+.sticks{position:absolute;left:14px;right:14px;top:0;height:120px}
+.st{position:absolute;bottom:0;width:18px;border:3px solid var(--ink);border-radius:6px 6px 0 0;background:var(--yellow)}
+.st::before{content:"";position:absolute;left:3px;right:3px;top:6px;height:22px;background:var(--pink);border-radius:3px}
+.body{position:absolute;left:0;right:0;bottom:0;height:150px;border:5px solid var(--ink);border-radius:14px 14px 30px 30px;background:var(--pink);display:flex;align-items:center;justify-content:center;color:var(--on);font-weight:900;font-size:44px;writing-mode:vertical-rl;letter-spacing:.2em}
+.body span{background:var(--yellow);border:3px solid var(--ink);border-radius:8px;padding:6px 2px}
+.go{margin-top:18px;min-height:56px;min-width:180px;border:4px solid var(--ink);border-radius:16px;background:var(--yellow);color:var(--on);font-weight:900;font-size:22px;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.go[disabled]{opacity:.6;cursor:wait}
+.shake .tube{animation:shake .9s}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.six{display:block;margin:14px auto 0;min-height:44px;padding:6px 18px;border:3px dashed var(--ink);border-radius:12px;background:transparent;font-weight:900}
+#out{min-height:150px}
+.hint{text-align:center;color:var(--muted);padding:28px 0}
+.card{position:relative;padding:22px 20px 20px;border:4px solid var(--ink);border-radius:20px;background:var(--panel);animation:pop .45s cubic-bezier(.2,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.card h2{margin:6px 0 0;font-size:clamp(26px,7vw,34px);line-height:1.3;font-weight:900}
+.kind{display:inline-block;font-weight:900;font-size:18px;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.rar{position:absolute;top:16px;right:18px;font-weight:900;font-size:22px}
+.r-N{border-color:var(--grey)}.r-N .rar{color:var(--grey)}
+.r-R{border-color:var(--sky)}.r-R .rar{color:var(--sky)}
+.r-SR{border-color:var(--violet);box-shadow:0 0 0 4px #a66bff44}.r-SR .rar{color:var(--violet)}
+.r-SSR{border-color:var(--yellow);background:linear-gradient(135deg,var(--panel),#ffc83d55);box-shadow:0 0 0 5px #ffc83d88}.r-SSR .rar{color:#e0a000}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.grid .card{padding:16px 14px}.grid .card h2{font-size:21px}
+.hist{margin-top:30px}
+.hist h3{font-size:18px;font-weight:900;margin:0 0 8px}
+.hist ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hist li{display:flex;gap:10px;align-items:baseline;padding:6px 12px;border-radius:10px;background:var(--panel)}
+.hist b{min-width:3.2em;font-size:14px}
+.hist .k{font-weight:900}
+@media (prefers-reduced-motion:reduce){.shake .tube,.card{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>食衣住行育樂<br>抽籤</h1>
+  <p class="sub">選一個類別，搖一搖籤筒，看今天抽到什麼籤。</p>
+  <div class="tabs" id="tabs" role="group" aria-label="選擇類別"></div>
+  <div class="machine" id="machine">
+    <div class="tube" id="tube" aria-hidden="true"><div class="sticks" id="sticks"></div><div class="body"><span>籤</span></div></div>
+    <button class="go" id="go" type="button">抽籤</button>
+    <button class="six" id="six" type="button">六籤齊抽：食衣住行育樂各一支</button>
+  </div>
+  <div id="out" aria-live="polite"><p class="hint">按下「抽籤」開始第一支。</p></div>
+  <section class="hist" id="hist" hidden><h3>抽籤紀錄</h3><ol id="log"></ol></section>
+</main>
+<script>
+const POOL={
+食:[["滷肉飯加一顆滷蛋","N"],["蛋餅配豆漿","N"],["便利商店飯糰","N"],["牛肉麵","N"],["水餃十顆","N"],["炒飯","N"],["涼麵","N"],["雞排配珍珠奶茶","N"],["鹽酥雞，九層塔多加","R"],["火鍋","R"],["早午餐店吃一份","R"],["燒肉吃到飽","SR"],["預約一間想吃很久的餐廳","SSR"]],
+衣:[["白T配牛仔褲","N"],["連帽外套","N"],["帆布鞋","N"],["襯衫紮進褲子","N"],["條紋上衣","N"],["棒球帽","N"],["短褲配涼鞋","N"],["運動風穿搭","N"],["全身同色系","R"],["穿上最少穿的那件","R"],["買一雙亮色襪子","R"],["添購一件喜歡的外套","SR"],["一整套新衣加新鞋","SSR"]],
+住:[["整理書桌","N"],["換床單","N"],["丟掉三樣不用的東西","N"],["擦窗戶","N"],["拖地","N"],["整理衣櫃","N"],["換個燈泡","N"],["買一盆小植物","N"],["重新擺一次家具","R"],["點香氛蠟燭","R"],["泡澡一小時","R"],["住一晚溫泉旅館","SR"],["住一晚海景飯店","SSR"]],
+行:[["走路去目的地","N"],["搭公車","N"],["騎 YouBike","N"],["散步三十分鐘","N"],["走一條沒走過的路","N"],["搭捷運坐到終點站","N"],["搭火車","N"],["騎車繞一圈","N"],["租電動車兜風","R"],["去一個沒去過的區域","R"],["搭一趟長途客運","R"],["高鐵說走就走","SR"],["訂機票出國","SSR"]],
+育:[["讀十頁書","N"],["學五個新單字","N"],["看一支知識影片","N"],["聽一集 Podcast","N"],["寫一篇日記","N"],["練習打字十分鐘","N"],["整理筆記","N"],["做一份小測驗","N"],["報名一堂體驗課","R"],["讀完一本書","R"],["學一道新菜","R"],["去聽一場講座","SR"],["報名證照或檢定","SSR"]],
+樂:[["看一集影集","N"],["玩半小時遊戲","N"],["聽一張專輯","N"],["散步拍照","N"],["畫畫塗鴉","N"],["玩桌遊","N"],["唱歌","N"],["打一場球","N"],["看一部電影","R"],["約朋友聚一聚","R"],["唱三小時 KTV","R"],["去看演唱會或展覽","SR"],["規劃一趟旅行","SSR"]]
+};
+const LB={N:"吉",R:"小吉",SR:"中吉",SSR:"大吉"};
+const KEYS=Object.keys(POOL),W={N:60,R:28,SR:10,SSR:2},COL=["#ff6b9a","#ffc83d","#4fb3ff","#a66bff","#5fd6a0"];
+let cur="全部",busy=false;const hist=[];
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+
+function rarity(){let t=rnd(100),a=0;for(const r of ["N","R","SR","SSR"]){a+=W[r];if(t<a)return r}return"N"}
+function draw(k){const r=rarity(),list=POOL[k].filter(i=>i[1]===r),p=list[rnd(list.length)];return{k,t:p[0],r}}
+
+function card(d){return`<article class="card r-${d.r}"><span class="kind">${d.k}</span><span class="rar">${LB[d.r]}</span><h2>${d.t}</h2></article>`}
+
+function buildTabs(){
+  const names=["全部",...KEYS];
+  $("tabs").innerHTML=names.map(n=>`<button type="button" class="tab${n==="全部"?" all":""}" data-k="${n}" aria-pressed="${n===cur}">${n==="全部"?"隨機":n}</button>`).join("");
+  $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.k;[...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===cur))};
+}
+function buildGlobe(){
+  const hs=[70,100,84,110,76,96,88];
+  $("sticks").innerHTML=hs.map((h,i)=>`<span class="st" style="left:${i*15}%;height:${h}px;transform:rotate(${(i-3)*4}deg)"></span>`).join("");
+}
+function run(fn){
+  if(busy)return;busy=true;$("go").disabled=true;$("six").disabled=true;
+  $("machine").classList.add("shake");
+  setTimeout(()=>{$("machine").classList.remove("shake");fn();busy=false;$("go").disabled=false;$("six").disabled=false},900);
+}
+function addLog(ds){ds.forEach(d=>hist.unshift(d));hist.length=Math.min(hist.length,12);
+  $("hist").hidden=false;
+  $("log").innerHTML=hist.map(d=>`<li><b>${LB[d.r]}</b><span class="k">${d.k}</span><span>${d.t}</span></li>`).join("")}
+
+$("go").onclick=()=>run(()=>{
+  const k=cur==="全部"?KEYS[rnd(KEYS.length)]:cur,d=draw(k);
+  $("out").innerHTML=card(d);addLog([d]);
+});
+$("six").onclick=()=>run(()=>{
+  const ds=KEYS.map(draw);
+  $("out").innerHTML=`<div class="grid">${ds.map(card).join("")}</div>`;addLog(ds.slice().reverse());
+});
+buildTabs();buildGlobe();
+</script>
+</body>
+</html>
